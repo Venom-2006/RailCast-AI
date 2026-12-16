@@ -22,3 +22,7 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Trained ML models
+*.joblib
+*.pkl

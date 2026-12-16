@@ -72,3 +72,14 @@ class AffectedTrainSummary(BaseModel):
 class DisruptionResponse(BaseModel):
     lead_event: TelemetryOut
     cascaded_trains: list[AffectedTrainSummary]
+
+class BacktestMetricsOut(BaseModel):
+    model_loaded: bool
+    test_samples: int
+    baseline_mae_min: float
+    baseline_rmse_min: float
+    ml_p50_mae_min: float
+    ml_p50_rmse_min: float
+    mae_improvement_pct: float
+    interval_coverage_pct: float
+    feature_importances: dict[str, float]    

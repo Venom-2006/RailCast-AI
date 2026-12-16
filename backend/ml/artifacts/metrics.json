@@ -1,0 +1,20 @@
+{
+  "test_samples": 600,
+  "baseline_mae_min": 14.34,
+  "baseline_rmse_min": 20.73,
+  "ml_p50_mae_min": 4.01,
+  "ml_p50_rmse_min": 5.23,
+  "mae_improvement_pct": 72.03,
+  "interval_coverage_pct": 73.83,
+  "feature_importances": {
+    "current_delay_min": 0.4106,
+    "lead_train_delay_min": 0.2321,
+    "headway_gap_min": 0.0974,
+    "priority_rank": 0.0767,
+    "is_fog_or_peak_window": 0.0751,
+    "buffer_slack_min": 0.0351,
+    "scheduled_seg_min": 0.0309,
+    "segment_dist_km": 0.0228,
+    "is_major_junction": 0.0192
+  }
+}
