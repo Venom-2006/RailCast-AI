@@ -83,3 +83,13 @@ class BacktestMetricsOut(BaseModel):
     mae_improvement_pct: float
     interval_coverage_pct: float
     feature_importances: dict[str, float]    
+
+
+class StationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    name: str
+    lat: float
+    lon: float
+    is_major_junction: bool    

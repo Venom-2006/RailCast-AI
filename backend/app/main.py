@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from app.db import Base, engine
-from app.routers import simulator, telemetry, trains
+from app.routers import simulator, telemetry, trains, stations
 import app.models  # noqa: F401 - ensures ORM models register with Base.metadata
 
 
@@ -32,7 +32,7 @@ app.add_middleware(
 app.include_router(trains.router)
 app.include_router(telemetry.router)
 app.include_router(simulator.router)
-
+app.include_router(stations.router)
 
 @app.get("/", include_in_schema=False)
 async def root():

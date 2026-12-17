@@ -8,7 +8,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from app.models import RouteSchedule, Station, TelemetryEvent, Train
-from app.schemas import BacktestMetricsOut, StationEtaForecast, TrainEtaResponse, TrainOut
+from app.schemas import BacktestMetricsOut, StationEtaForecast, TrainEtaResponse, TrainOut,StationOut
 
 ARTIFACT_DIR = Path(__file__).resolve().parents[2] / "ml" / "artifacts"
 MODEL_PATH = ARTIFACT_DIR / "eta_quantile_bundle.joblib"
@@ -24,6 +24,9 @@ def reload_ml_bundle() -> bool:
         return True
     return False
 
+async def list_all_stations(db: AsyncSession) -> list[StationOut]:
+    res = await db.execute(select(Station).order_by(Station.code))
+    return [StationOut.model_validate(s) for s in res.scalars().all()]
 
 async def list_all_trains(db: AsyncSession) -> list[TrainOut]:
     res = await db.execute(select(Train).order_by(Train.priority_rank, Train.train_no))
